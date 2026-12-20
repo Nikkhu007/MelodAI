@@ -195,7 +195,7 @@ class RecommendationEngine:
     # ────────────────────────────────────────────────────────────────────────
 
     def build_content_model(self):
-        if not self.db:
+        if self.db is None:
             return
 
         songs = list(self.db.songs.find(
@@ -289,7 +289,7 @@ class RecommendationEngine:
     # ────────────────────────────────────────────────────────────────────────
 
     def build_collaborative_model(self):
-        if not self.db:
+        if self.db is None:
             return
 
         events = list(self.db.listenevents.find(
