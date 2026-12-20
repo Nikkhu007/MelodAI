@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 import os
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
@@ -25,8 +25,8 @@ from routes import recommend, embed, similar, playlist, search
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Startup: connect to MongoDB and initialise the recommendation engine."""
-    mongodb_uri = os.getenv("MONGODB_URI")
-    engine = RecommendationEngine(mongodb_uri=mongodb_uri)
+    engine = RecommendationEngine()
+    await engine.initialize()
     app.state.engine = engine
     print(
         f"🎵 MelodAI AI service ready — "
@@ -64,7 +64,13 @@ app.include_router(recommend.router, prefix="/recommend",         tags=["recomme
 app.include_router(embed.router,     prefix="/embed",             tags=["embed"])
 app.include_router(similar.router,   prefix="/similar",           tags=["similar"])
 app.include_router(playlist.router,  prefix="/generate-playlist", tags=["playlist"])
-app.include_router(search.router,                                  tags=["search"])
+app.include_router(search.router,    prefix="/rank-search",        tags=["search"])
+
+
+# ── Backend compatibility: the Node backend posts mood requests to /mood-recommend
+@app.post("/mood-recommend", tags=["recommend"])
+async def mood_recommend_compat(req: recommend.MoodRecommendRequest, request: Request):
+    return await recommend.mood_recommend(req, request)
 
 
 @app.get("/", tags=["root"])
