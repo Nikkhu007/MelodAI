@@ -160,12 +160,25 @@ exports.trending = async (req, res) => {
 }
 
 exports.check = async (req, res) => {
+  let file = null
   try {
-    const { stdout } = await execAsync(`"${YTDLP}" --version`, { timeout: 5000 })
-    res.json({ success: true, version: stdout.trim(), installed: true, binary: YTDLP })
+    const stat = fs.statSync(YTDLP)
+    file = { path: YTDLP, bytes: stat.size, mode: (stat.mode & 0o777).toString(8) }
   } catch {
-    res.json({ success: false, installed: false, binary: YTDLP, message: 'yt-dlp not found',
-      install: { windows: 'pip install yt-dlp  OR  winget install yt-dlp', mac: 'brew install yt-dlp', linux: 'pip install yt-dlp' }
+    /* no bundled binary */
+  }
+  try {
+    const { stdout } = await execAsync(`"${YTDLP}" --version`, { timeout: 15000 })
+    res.json({ success: true, installed: true, version: stdout.trim(), binary: YTDLP, file })
+  } catch (err) {
+    res.json({
+      success: false,
+      installed: false,
+      binary: YTDLP,
+      file,
+      message: String(err.message || err).slice(0, 300),
+      stderr: String(err.stderr || '').slice(0, 300),
+      install: { windows: 'pip install yt-dlp  OR  winget install yt-dlp', mac: 'brew install yt-dlp', linux: 'pip install yt-dlp' },
     })
   }
 }
