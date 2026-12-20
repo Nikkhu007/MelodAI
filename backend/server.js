@@ -44,6 +44,7 @@ const connectDB    = require('./config/db')
 const logger       = require('./utils/logger')
 const limiter      = require('./middleware/rateLimiter')
 const requestId    = require('./middleware/requestId')
+const publicUrls   = require('./middleware/publicUrls')
 const { stats: cacheStats } = require('./utils/cache')
 const breakers     = require('./utils/circuitBreaker')
 
@@ -177,6 +178,9 @@ app.get('/health', (req, res) => {
     env: process.env.NODE_ENV,
   })
 })
+
+// ── Public media URLs (localhost -> serving host) ────────────────────────────
+app.use(publicUrls)
 
 // ── API routes ────────────────────────────────────────────────────────────────
 app.use('/api/auth',            authRoutes)
