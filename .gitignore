@@ -9,6 +9,9 @@ ai-service/venv/
 __pycache__/
 *.py[cod]
 
+# yt-dlp binary downloaded by npm postinstall
+backend/bin/
+
 # Build output
 frontend/dist/
 frontend/.vite/
