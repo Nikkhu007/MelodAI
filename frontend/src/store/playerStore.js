@@ -13,6 +13,10 @@
  */
 import { create } from 'zustand'
 import { songsAPI } from '../services/api'
+import {
+  initYouTubePlayer, youtubeIdOf,
+  ytPlay, ytPause, ytResume, ytSeek, ytSetVolume, ytSetRate,
+} from '../utils/youtubePlayer'
 
 // ── Single stable audio element ───────────────────────────────────────────────
 // IMPORTANT: Using ONE element fixes the AudioVisualizer disconnect bug.
@@ -44,7 +48,8 @@ const usePlayerStore = create((set, get) => ({
 
   // ── playSong ──────────────────────────────────────────────────────────────
   playSong: (song, queue = []) => {
-    if (!song?.audioUrl) return
+    if (!song) return
+    if (!youtubeIdOf(song) && !song.audioUrl) return
     const { currentSong, reportEvent, volume, isMuted,
             playbackSpeed, crossfadeSecs } = get()
 
@@ -66,6 +71,20 @@ const usePlayerStore = create((set, get) => ({
     })
 
     const effectiveVolume = isMuted ? 0 : volume
+
+    // YouTube-backed songs play through the embedded player instead of the
+    // <audio> element: YouTube blocks the backend's yt-dlp requests from
+    // datacenter IPs, but the listener's own browser can stream them directly.
+    const ytId = youtubeIdOf(song)
+    if (ytId) {
+      audioEl.pause()
+      ytPlay(ytId)
+      ytSetVolume(effectiveVolume * 100)
+      ytSetRate(playbackSpeed)
+      reportEvent(song._id, 'play')
+      get()._extractColor(song.coverUrl)
+      return
+    }
 
     if (crossfadeSecs > 0 && currentSong && !audioEl.paused) {
       // Volume-ramp crossfade on the SAME audio element
@@ -119,7 +138,12 @@ const usePlayerStore = create((set, get) => ({
 
   togglePlay: () => {
     const { isPlaying, currentSong } = get()
-    if (!audioEl || !currentSong) return
+    if (!currentSong) return
+    if (youtubeIdOf(currentSong)) {
+      if (isPlaying) ytPause(); else ytResume()
+      return
+    }
+    if (!audioEl) return
     if (isPlaying) {
       audioEl.pause()
       set({ isPlaying: false })
@@ -151,7 +175,8 @@ const usePlayerStore = create((set, get) => ({
   prev: () => {
     const { queue, queueIndex, playSong, currentTime } = get()
     if (currentTime > 3) {
-      audioEl.currentTime = 0
+      if (youtubeIdOf(get().currentSong)) ytSeek(0)
+      else if (audioEl) audioEl.currentTime = 0
       set({ currentTime: 0 })
       return
     }
@@ -160,14 +185,15 @@ const usePlayerStore = create((set, get) => ({
   },
 
   seek: (time) => {
-    if (!audioEl) return
-    audioEl.currentTime = time
+    if (youtubeIdOf(get().currentSong)) ytSeek(time)
+    else if (audioEl) audioEl.currentTime = time
     set({ currentTime: time })
   },
 
   setVolume: (vol) => {
     const v = Math.max(0, Math.min(1, vol))
     if (audioEl) audioEl.volume = v
+    if (youtubeIdOf(get().currentSong)) ytSetVolume(v * 100)
     set({ volume: v, isMuted: v === 0 })
   },
 
@@ -175,11 +201,13 @@ const usePlayerStore = create((set, get) => ({
     const { isMuted, volume } = get()
     const newMuted = !isMuted
     if (audioEl) audioEl.volume = newMuted ? 0 : volume
+    if (youtubeIdOf(get().currentSong)) ytSetVolume((newMuted ? 0 : volume) * 100)
     set({ isMuted: newMuted })
   },
 
   setPlaybackSpeed: (speed) => {
     if (audioEl) audioEl.playbackRate = speed
+    if (youtubeIdOf(get().currentSong)) ytSetRate(speed)
     set({ playbackSpeed: speed })
   },
 
@@ -277,6 +305,20 @@ const usePlayerStore = create((set, get) => ({
         case 'KeyN':       next(); break
         case 'KeyP':       prev(); break
       }
+    })
+
+    // YouTube-backed songs report their position through the embedded player
+    initYouTubePlayer({
+      onPlaying:   () => set({ isPlaying: true, isLoading: false }),
+      onPaused:    () => set({ isPlaying: false }),
+      onBuffering: () => set({ isLoading: true }),
+      onEnded:     () => { set({ isPlaying: false }); get().next() },
+      onError:     () => set({ isPlaying: false, isLoading: false }),
+      onProgress:  ({ currentTime, duration, loaded }) => set(state => ({
+        currentTime,
+        duration: duration > 0 ? duration : state.duration,
+        buffered: loaded,
+      })),
     })
 
     // Media Session API (OS media controls, lock screen, browser tab)
