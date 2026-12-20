@@ -4,7 +4,14 @@
  */
 const { exec } = require('child_process')
 const { promisify } = require('util')
+const fs = require('fs')
+const path = require('path')
 const execAsync = promisify(exec)
+
+// Prefer the standalone binary downloaded by scripts/install-ytdlp.js during the
+// build (Render's Node image has no Python); fall back to PATH for local dev.
+const BUNDLED_YTDLP = path.join(__dirname, '..', 'bin', 'yt-dlp')
+const YTDLP = fs.existsSync(BUNDLED_YTDLP) ? BUNDLED_YTDLP : 'yt-dlp'
 
 // ── URL cache (5-hour TTL, YouTube CDN URLs expire ~6hrs) ───────────────────
 const urlCache = new Map()
@@ -13,7 +20,7 @@ async function getCachedAudioUrl(videoId) {
   const cached = urlCache.get(videoId)
   if (cached && cached.expiry > Date.now()) return cached.url
 
-  const cmd = `yt-dlp --cookies ./cookies.txt "https://www.youtube.com/watch?v=${videoId}" --get-url -f 140`
+  const cmd = `"${YTDLP}" --cookies ./cookies.txt "https://www.youtube.com/watch?v=${videoId}" --get-url -f 140`
 
   const { stdout } = await execAsync(cmd, { timeout: 25000 })
 
@@ -55,7 +62,7 @@ exports.search = async (req, res) => {
   // Append context hint for better music results
   const query = type === 'music' ? `${q.trim()} official audio` : q.trim()
 
-  const cmd = `yt-dlp "ytsearch${parseInt(limit)}:${query}" --dump-json --flat-playlist --no-warnings --quiet`
+  const cmd = `"${YTDLP}" "ytsearch${parseInt(limit)}:${query}" --dump-json --flat-playlist --no-warnings --quiet`
   try {
     const { stdout } = await execAsync(cmd, { maxBuffer: 10 * 1024 * 1024, timeout: 35000 })
     const songs = stdout.trim().split('\n')
@@ -129,7 +136,19 @@ exports.stream = async (req, res) => {
     req.on('close', () => reader.cancel().catch(() => {}))
   } catch (err) {
     console.error('Stream error:', err.message)
-    if (!res.headersSent) res.status(500).json({ success: false, message: 'Stream failed: ' + err.message })
+    if (!res.headersSent) {
+      const missing = /not found|ENOENT/i.test(err.message)
+      const blocked = /Sign in to confirm|not a bot|cookies/i.test(err.message)
+      res.status(missing || blocked ? 503 : 500).json({
+        success: false,
+        code: missing ? 'YTDLP_MISSING' : blocked ? 'YOUTUBE_BLOCKED' : 'STREAM_FAILED',
+        message: missing
+          ? 'Audio extraction is unavailable on this host (yt-dlp not installed).'
+          : blocked
+            ? 'YouTube refused the request from this server (bot check). Playback falls back to the in-browser player.'
+            : 'Stream failed: ' + err.message,
+      })
+    }
   }
 }
 
@@ -142,10 +161,10 @@ exports.trending = async (req, res) => {
 
 exports.check = async (req, res) => {
   try {
-    const { stdout } = await execAsync('yt-dlp --version', { timeout: 5000 })
-    res.json({ success: true, version: stdout.trim(), installed: true })
+    const { stdout } = await execAsync(`"${YTDLP}" --version`, { timeout: 5000 })
+    res.json({ success: true, version: stdout.trim(), installed: true, binary: YTDLP })
   } catch {
-    res.json({ success: false, installed: false, message: 'yt-dlp not found',
+    res.json({ success: false, installed: false, binary: YTDLP, message: 'yt-dlp not found',
       install: { windows: 'pip install yt-dlp  OR  winget install yt-dlp', mac: 'brew install yt-dlp', linux: 'pip install yt-dlp' }
     })
   }
@@ -153,7 +172,7 @@ exports.check = async (req, res) => {
 
 exports.getInfo = async (req, res) => {
   const { videoId } = req.params
-  const cmd = `yt-dlp "https://www.youtube.com/watch?v=${videoId}" --dump-json --no-playlist --no-warnings --quiet`
+  const cmd = `"${YTDLP}" "https://www.youtube.com/watch?v=${videoId}" --dump-json --no-playlist --no-warnings --quiet`
   try {
     const { stdout } = await execAsync(cmd, { timeout: 20000 })
     res.json({ success: true, song: videoToSong(JSON.parse(stdout)) })
