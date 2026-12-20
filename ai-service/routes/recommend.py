@@ -32,7 +32,7 @@ async def recommend(req: RecommendRequest, request: Request):
     )
 
     # Cold start fallback
-    if not results and engine.db:
+    if not results and engine.db is not None:
         docs    = list(engine.db.songs.find({"isPublic": True}, {"_id": 1}).sort("plays", -1).limit(req.limit))
         results = [str(d["_id"]) for d in docs]
 
@@ -60,7 +60,7 @@ async def mood_recommend(req: MoodRecommendRequest, request: Request):
     )
 
     # Fallback
-    if not results and engine.db:
+    if not results and engine.db is not None:
         docs    = list(engine.db.songs.find({"mood": req.mood, "isPublic": True}, {"_id": 1}).sort("plays", -1).limit(req.limit))
         results = [str(d["_id"]) for d in docs]
 

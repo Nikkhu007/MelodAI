@@ -27,7 +27,7 @@ async def generate_playlist(req: PlaylistRequest, request: Request):
     )
 
     # Fallback
-    if not song_ids and engine.db:
+    if not song_ids and engine.db is not None:
         q = {"isPublic": True}
         if req.mood:
             q["mood"] = req.mood
