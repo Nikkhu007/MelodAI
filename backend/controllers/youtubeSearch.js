@@ -21,7 +21,7 @@ const BUNDLED_YTDLP = path.join(__dirname, '..', 'bin', 'yt-dlp')
 const YTDLP = fs.existsSync(BUNDLED_YTDLP) ? BUNDLED_YTDLP : 'yt-dlp'
 
 // Public web client key used by youtube.com itself (not a private credential).
-const INNERTUBE_KEY = 'AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8'
+const INNERTUBE_KEY = process.env.YOUTUBE_API_KEY
 const INNERTUBE_CLIENT = {
   clientName: 'WEB',
   clientVersion: '2.20240726.00.00',
