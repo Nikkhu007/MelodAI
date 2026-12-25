@@ -45,9 +45,8 @@ export default function SongCard({ song, queue = [] }) {
     <motion.div
       whileHover={{ y: -3 }}
       transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      className={`group relative rounded-2xl overflow-hidden cursor-pointer
-        bg-gradient-to-br ${MOOD_GRADIENT[song.mood] || 'from-surface-raised to-surface-overlay'}
-        border border-surface-border/40 hover:border-brand/30 transition-colors`}
+      className={`group relative overflow-hidden cursor-pointer bg-surface-raised
+        border border-surface-border hover:border-brand/40 transition-colors`}
       onClick={handlePlay}
     >
       {/* Cover art */}
@@ -96,7 +95,7 @@ export default function SongCard({ song, queue = [] }) {
 
       {/* Info */}
       <div className="p-3">
-        <p className={`text-sm font-semibold truncate ${isActive ? 'text-brand' : 'text-text-primary'}`}>
+        <p className={`song-title truncate ${isActive ? 'text-brand' : 'text-text-primary'}`}>
           {song.title}
         </p>
         <p className="text-xs text-text-muted truncate mt-0.5">{song.artist}</p>

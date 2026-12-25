@@ -1,51 +1,44 @@
 /**
  * BottomNav — Mobile only (hidden on md+)
- * Shown at the bottom of screen instead of sidebar
+ * Text tabs in the Paper theme: small caps labels, hairline rule, active underline.
  */
 import { NavLink } from 'react-router-dom'
-import { Home, Search, Library, Heart, Smile } from 'lucide-react'
-import { motion } from 'framer-motion'
 
 const TABS = [
-  { to: '/',        icon: Home,    label: 'Home',    end: true },
-  { to: '/search',  icon: Search,  label: 'Search' },
-  { to: '/library', icon: Library, label: 'Library' },
-  { to: '/liked',   icon: Heart,   label: 'Liked' },
-  { to: '/mood',    icon: Smile,   label: 'Mood' },
+  { to: '/',        label: 'Home',    end: true },
+  { to: '/search',  label: 'Search' },
+  { to: '/library', label: 'Library' },
+  { to: '/liked',   label: 'Liked' },
+  { to: '/mood',    label: 'Mood' },
 ]
 
 export default function BottomNav() {
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-surface-border/40"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t"
       style={{
         background: 'var(--color-surface)',
+        borderColor: 'var(--color-border)',
         paddingBottom: 'env(safe-area-inset-bottom)',
       }}
     >
-      <div className="flex items-center justify-around h-14 px-2">
-        {TABS.map(({ to, icon: Icon, label, end }) => (
-          <NavLink key={to} to={to} end={end} className="flex-1">
+      <div className="flex items-stretch h-[54px] px-2">
+        {TABS.map(({ to, label, end }) => (
+          <NavLink key={to} to={to} end={end} className="flex-1 flex items-center justify-center">
             {({ isActive }) => (
-              <motion.div
-                whileTap={{ scale: 0.85 }}
-                className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors
-                  ${isActive ? 'text-brand' : 'text-text-muted'}`}
+              <span
+                style={{
+                  fontSize: '.625rem',
+                  letterSpacing: '.18em',
+                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
+                  borderBottom: isActive ? '1px solid var(--color-brand)' : '1px solid transparent',
+                  paddingBottom: '3px',
+                }}
               >
-                <div className="relative">
-                  {isActive && (
-                    <motion.div
-                      layoutId="bottom-nav-pill"
-                      className="absolute inset-0 -m-1.5 rounded-lg bg-brand/15"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <Icon size={20} className="relative z-10" fill={isActive ? 'currentColor' : 'none'} strokeWidth={isActive ? 2.5 : 1.8} />
-                </div>
-                <span className={`text-[9px] font-medium ${isActive ? 'text-brand' : 'text-text-muted'}`}>
-                  {label}
-                </span>
-              </motion.div>
+                {label}
+              </span>
             )}
           </NavLink>
         ))}

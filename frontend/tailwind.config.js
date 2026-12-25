@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#6c47ff',
-          light:   '#9b7bff',
-          dark:    '#4a2fd4',
+          DEFAULT: '#1E4B3F',
+          light:   '#2F6B57',
+          dark:    '#12332A',
         },
         surface: {
           DEFAULT: 'var(--color-surface)',
@@ -22,8 +22,9 @@ export default {
         },
       },
       fontFamily: {
-        sans:    ['DM Sans', 'system-ui', 'sans-serif'],
-        display: ['DM Sans', 'system-ui', 'sans-serif'],
+        sans:    ['Inter', 'system-ui', 'sans-serif'],
+        serif:   ['Instrument Serif', 'Georgia', 'serif'],
+        display: ['Instrument Serif', 'Georgia', 'serif'],
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

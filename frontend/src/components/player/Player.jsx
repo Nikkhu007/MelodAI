@@ -82,7 +82,7 @@ function VolumeControl({ volume, isMuted, onVolumeChange, onToggleMute }) {
           type="range" min={0} max={1} step={0.01} value={isMuted ? 0 : volume}
           onChange={e => onVolumeChange(Number(e.target.value))}
           className="w-full h-1 cursor-pointer rounded-full"
-          style={{ background: `linear-gradient(to right, #6c47ff ${pct}%, #2d2d3d ${pct}%)` }}
+          style={{ background: `linear-gradient(to right, #1E4B3F ${pct}%, #DED6C6 ${pct}%)` }}
         />
       </div>
     </div>
@@ -143,8 +143,8 @@ function FullPlayer({ onClose }) {
       className="fixed inset-0 z-[60] flex flex-col"
       style={{
         background: currentSong.coverUrl
-          ? `linear-gradient(180deg, rgba(10,10,15,0.85) 0%, #0a0a0f 60%)`
-          : '#0a0a0f',
+          ? `linear-gradient(180deg, rgba(247,243,234,0.92) 0%, #F7F3EA 60%)`
+          : '#F7F3EA',
       }}
     >
       {/* Background art blur */}
@@ -189,7 +189,7 @@ function FullPlayer({ onClose }) {
 
           {/* Audio Visualizer */}
           <div className="mx-auto mb-4" style={{ height: '32px', width: 'min(340px, 80vw)' }}>
-            <AudioVisualizer barCount={32} color="#6c47ff" />
+            <AudioVisualizer barCount={32} color="#1E4B3F" />
           </div>
 
           {/* Song info */}
@@ -223,13 +223,13 @@ function FullPlayer({ onClose }) {
             </button>
             <button
               onClick={togglePlay} disabled={isLoading}
-              className="w-16 h-16 rounded-full bg-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all shadow-xl disabled:opacity-60"
+              className="w-16 h-16 rounded-full player-play flex items-center justify-center hover:scale-105 active:scale-95 transition-all disabled:opacity-60"
             >
               {isLoading
-                ? <div className="w-6 h-6 border-3 border-black border-t-transparent rounded-full animate-spin" />
+                ? <div className="w-6 h-6 border-3 border-[#F7F3EA] border-t-transparent rounded-full animate-spin" />
                 : isPlaying
-                  ? <Pause size={26} fill="black" className="text-black" />
-                  : <Play size={26} fill="black" className="text-black ml-1" />
+                  ? <Pause size={26} fill="#F7F3EA" className="text-[#F7F3EA]" />
+                  : <Play size={26} fill="#F7F3EA" className="text-[#F7F3EA] ml-1" />
               }
             </button>
             <button onClick={next} className="text-text-secondary hover:text-text-primary transition-colors">
@@ -246,7 +246,7 @@ function FullPlayer({ onClose }) {
             <input type="range" min={0} max={10} step={1} value={crossfadeSecs}
               onChange={e => setCrossfade(Number(e.target.value))}
               className="flex-1 h-1 cursor-pointer rounded-full"
-              style={{ background: `linear-gradient(to right, #6c47ff ${crossfadeSecs*10}%, #2d2d3d ${crossfadeSecs*10}%)` }}
+              style={{ background: `linear-gradient(to right, #1E4B3F ${crossfadeSecs*10}%, #DED6C6 ${crossfadeSecs*10}%)` }}
             />
             <span className="text-xs text-text-muted w-8 shrink-0 tabular-nums">
               {crossfadeSecs === 0 ? 'Off' : `${crossfadeSecs}s`}
@@ -339,7 +339,7 @@ export default function Player() {
 
   if (!currentSong) {
     return (
-      <div className="fixed bottom-0 left-0 right-0 h-18 bg-[#0d0d14]/95 backdrop-blur-xl border-t border-surface-border/40 flex items-center justify-center z-50 px-4">
+      <div className="player-shell fixed bottom-0 left-0 right-0 h-18 player-bar flex items-center justify-center z-50 px-4">
         <p className="text-text-muted text-sm">Select a song to start playing 🎵</p>
       </div>
     )
@@ -355,7 +355,7 @@ export default function Player() {
         {showFull && <FullPlayer onClose={() => setShowFull(false)} />}
       </AnimatePresence>
 
-      <div className="fixed bottom-0 left-0 right-0 z-50">
+      <div className="player-shell fixed bottom-0 left-0 right-0 z-50">
         {/* Top seek strip */}
         <div
           className="h-1 bg-surface-border/40 cursor-pointer group relative"
@@ -371,7 +371,7 @@ export default function Player() {
           <div className="absolute inset-y-0 left-0 bg-brand transition-all duration-75" style={{ width: `${duration > 0 ? (currentTime / duration) * 100 : 0}%` }} />
         </div>
 
-        <div className="bg-[#0d0d14]/96 backdrop-blur-xl border-t border-surface-border/40 px-3 py-2.5">
+        <div className="player-bar px-3 py-2.5">
           <div className="max-w-screen-xl mx-auto flex items-center gap-3 md:gap-5">
 
             {/* Song info — click to open full player */}
@@ -389,7 +389,7 @@ export default function Player() {
                 </div>
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-medium text-text-primary truncate leading-tight">{currentSong.title}</p>
+                <p className="song-title text-text-primary truncate leading-tight">{currentSong.title}</p>
                 <p className="text-xs text-text-muted truncate">{currentSong.artist}</p>
               </div>
             </div>
@@ -413,13 +413,13 @@ export default function Player() {
                 </button>
                 <button
                   onClick={togglePlay} disabled={isLoading}
-                  className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all disabled:opacity-60 shadow"
+                  className="w-9 h-9 rounded-full player-play flex items-center justify-center hover:scale-105 active:scale-95 transition-all disabled:opacity-60"
                 >
                   {isLoading
-                    ? <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                    ? <div className="w-4 h-4 border-2 border-[#F7F3EA] border-t-transparent rounded-full animate-spin" />
                     : isPlaying
-                      ? <Pause size={16} fill="black" className="text-black" />
-                      : <Play size={16} fill="black" className="text-black ml-0.5" />
+                      ? <Pause size={16} fill="#F7F3EA" className="text-[#F7F3EA]" />
+                      : <Play size={16} fill="#F7F3EA" className="text-[#F7F3EA] ml-0.5" />
                   }
                 </button>
                 <button onClick={next} className="text-text-secondary hover:text-text-primary transition-colors">
@@ -431,9 +431,7 @@ export default function Player() {
               </div>
               {/* Seek bar — hidden on mobile, visible md+ */}
               <div className="hidden md:flex items-center gap-2 w-full max-w-md">
-                <span className="text-xs text-text-muted w-8 text-right tabular-nums">{fmt(currentTime)}</span>
                 <SeekBar currentTime={currentTime} duration={duration} buffered={buffered} onSeek={seek} />
-                <span className="text-xs text-text-muted w-8 tabular-nums">{fmt(duration)}</span>
               </div>
             </div>
 

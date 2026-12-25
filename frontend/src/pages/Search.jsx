@@ -112,15 +112,15 @@ function SongRow({ song, index, queue }) {
   return (
     <div
       onClick={handlePlay}
-      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 group cursor-pointer
-        ${isActive ? (song.isYouTube ? 'bg-red-500/10' : 'bg-brand/10') : 'hover:bg-surface-overlay'}`}
+      className={`song-row flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 group cursor-pointer
+        ${isActive ? 'bg-brand/10' : 'hover:bg-surface-overlay'}`}
     >
       {/* Index / play */}
       <div className="w-7 flex items-center justify-center shrink-0">
         {isActive && isPlaying
           ? <span className="playing-bars flex gap-0.5 items-end h-4"><span /><span /><span /></span>
           : <>
-              <span className="text-text-muted text-sm group-hover:hidden">{index + 1}</span>
+              <span className="song-index text-sm group-hover:hidden">{index + 1}</span>
               <button className="hidden group-hover:flex text-text-primary">
                 {isActive ? <Pause size={15} fill="currentColor"/> : <Play size={15} fill="currentColor"/>}
               </button>
@@ -143,7 +143,7 @@ function SongRow({ song, index, queue }) {
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <p className={`text-sm font-medium truncate ${isActive ? (song.isYouTube ? 'text-red-400' : 'text-brand') : 'text-text-primary'}`}>
+        <p className={`song-title text-sm truncate ${isActive ? 'text-brand' : 'text-text-primary'}`}>
           {song.title}
         </p>
         <div className="flex items-center gap-2 mt-0.5">
@@ -161,7 +161,7 @@ function SongRow({ song, index, queue }) {
       }
 
       {/* Actions */}
-      <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" onClick={e => e.stopPropagation()}>
+      <div className="hidden md:flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" onClick={e => e.stopPropagation()}>
         <button onClick={handleLike} className={`p-1.5 rounded-lg transition-colors ${liked ? 'text-brand' : 'text-text-muted hover:text-brand'}`}>
           <Heart size={13} fill={liked ? 'currentColor' : 'none'}/>
         </button>
@@ -286,7 +286,7 @@ export default function Search() {
           autoFocus value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="Search any song, artist, album…"
-          className="input-field pl-11 pr-10 py-4 text-base"
+          className="input-field search-input pl-11 pr-10 py-4 text-base"
         />
         {query && (
           <button onClick={() => setQuery('')} className="absolute right-12 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary">
@@ -311,11 +311,7 @@ export default function Search() {
             <button
               key={chip.label}
               onClick={() => loadChip(i)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all shrink-0
-                ${activeIdx === i
-                  ? chip.useYT ? 'bg-red-500 text-white shadow-md' : 'bg-brand text-white shadow-md'
-                  : 'bg-surface-raised border border-surface-border text-text-muted hover:text-text-primary hover:border-brand/40'
-                }`}
+              className={`chip shrink-0 ${activeIdx === i ? 'active' : ''}`}
             >
               {chip.label}
             </button>
@@ -356,7 +352,7 @@ export default function Search() {
                   ? <><p className="text-text-muted font-medium">No results for "{query}"</p>
                       <p className="text-text-muted text-sm mt-1">Try a different spelling</p></>
                   : <><p className="text-text-muted font-medium">No songs loaded yet</p>
-                      <p className="text-text-muted text-sm mt-1">Make sure yt-dlp is installed and the backend is running</p>
+                      <p className="text-text-muted text-sm mt-1">Check the backend is awake, then try again</p>
                       <button onClick={() => loadChip(activeIdx)} className="btn-primary mt-4 text-sm">Retry</button></>
                 }
               </div>

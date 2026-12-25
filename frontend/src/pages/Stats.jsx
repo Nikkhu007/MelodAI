@@ -116,7 +116,7 @@ export default function Stats() {
   const maxMood  = topMoods[0]?.[1]||1
 
   const MOOD_COLORS = { happy:'#facc15', sad:'#60a5fa', energetic:'#fb923c', focus:'#4ade80', chill:'#22d3ee', gym:'#f87171', romance:'#f472b6' }
-  const GENRE_COLOR = '#6c47ff'
+  const GENRE_COLOR = '#1E4B3F'
 
   const completionRate = plays.length > 0 ? Math.round((completes.length / plays.length)*100) : 0
   const streak = (() => {
@@ -215,7 +215,7 @@ export default function Stats() {
           <p className="text-[10px] font-bold uppercase tracking-wider text-text-muted mb-4">Moods</p>
           <div className="space-y-2.5">
             {topMoods.map(([mood, count]) => (
-              <BarMini key={mood} label={mood} value={count} max={maxMood} color={MOOD_COLORS[mood]||'#6c47ff'} />
+              <BarMini key={mood} label={mood} value={count} max={maxMood} color={MOOD_COLORS[mood]||'#1E4B3F'} />
             ))}
             {topMoods.length === 0 && <p className="text-text-muted text-sm">Set your mood to track it</p>}
           </div>

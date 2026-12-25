@@ -152,13 +152,17 @@ export default function Home() {
       <motion.section initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
         <div className="flex items-start justify-between flex-wrap gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-text-primary">
-              {greeting()}, <span className="text-gradient">{user?.username}</span> 👋
+            <p className="kicker">
+              {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}
+              {user?.currentMood ? ` · ${user.currentMood} mood` : ' · evening'}
+            </p>
+            <h1 className="hero-headline">
+              {greeting()}, <em>{user?.username}</em>
             </h1>
-            <p className="text-text-muted mt-1 text-sm">
+            <p className="text-text-secondary mt-2 text-sm max-w-md">
               {user?.currentMood
-                ? `AI tuned to your ${user.currentMood} mood ${MOOD_EMOJI[user.currentMood]}`
-                : 'Set your mood for a personalized experience'}
+                ? `A quiet mix, tuned to your ${user.currentMood} mood.`
+                : 'Pick a mood and the mix follows you.'}
             </p>
           </div>
           <div className="flex gap-2 flex-wrap">

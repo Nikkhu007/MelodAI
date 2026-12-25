@@ -35,10 +35,9 @@ export default function Sidebar() {
 
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-4 py-5 border-b border-surface-border/20">
-        <motion.div whileHover={{ rotate: 15 }} className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center glow shrink-0">
-          <Music2 size={16} className="text-white" />
-        </motion.div>
-        <span className="text-base font-bold text-text-primary tracking-tight">MelodAI</span>
+        <span className="text-2xl leading-none text-text-primary" style={{ fontFamily: 'var(--font-display)' }}>
+          Melod<em style={{ color: 'var(--color-brand)' }}>AI</em>
+        </span>
       </div>
 
       {/* Main nav */}
@@ -51,12 +50,6 @@ export default function Sidebar() {
           >
             {({ isActive }) => (
               <>
-                {isActive && (
-                  <motion.div layoutId="nav-pill"
-                    className="absolute inset-0 rounded-xl bg-brand/10 border border-brand/20"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
                 <Icon size={17} className={`relative z-10 ${isActive ? 'text-brand' : ''}`} />
                 <span className={`relative z-10 ${isActive ? 'text-text-primary font-medium' : ''}`}>{label}</span>
               </>
@@ -81,12 +74,6 @@ export default function Sidebar() {
             >
               {({ isActive }) => (
                 <>
-                  {isActive && (
-                    <motion.div layoutId={`lib-pill-${to}`}
-                      className="absolute inset-0 rounded-xl bg-brand/10 border border-brand/20"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
                   <Icon size={16} className={`relative z-10 ${isActive ? 'text-brand' : ''}`} />
                   <span className={`relative z-10 ${isActive ? 'text-text-primary font-medium' : ''}`}>{label}</span>
                 </>

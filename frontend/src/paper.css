@@ -1,0 +1,306 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   MelodAI — "Paper" theme
+   Warm paper surfaces, serif headlines, hairline rules, forest + terracotta.
+   Loaded after index.css so it overrides the original violet/glass theme.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrumentserif-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrumentserif-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-400.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  --color-bg:              #F7F3EA;
+  --color-surface:         #FCF9F2;
+  --color-surface-raised:  #FFFFFF;
+  --color-surface-overlay: #F1EBDD;
+  --color-border:          #DED6C6;
+  --color-text-primary:    #14110E;
+  --color-text-secondary:  #5B5449;
+  --color-text-muted:      #8E8578;
+  --color-brand:           #1E4B3F;
+  --color-brand-light:     #2F6B57;
+  --color-brand-dark:      #12332A;
+
+  --paper-rule:            #E3DCCC;
+  --paper-clay:            #B44A2C;
+  --font-display:          'Instrument Serif', Georgia, 'Times New Roman', serif;
+}
+
+/* Toggling the theme gives a night-paper variant instead of breaking the look */
+html.light {
+  --color-bg:              #17140F;
+  --color-surface:         #1E1A15;
+  --color-surface-raised:  #241F19;
+  --color-surface-overlay: #2C261F;
+  --color-border:          #3A3229;
+  --color-text-primary:    #F4EFE3;
+  --color-text-secondary:  #C3B9A8;
+  --color-text-muted:      #8C8375;
+  --color-brand:           #7FBFA6;
+  --color-brand-light:     #9CD3BC;
+  --color-brand-dark:      #5A9C84;
+  --paper-rule:            #332C24;
+  --paper-clay:            #D98B6B;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Fine paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .55;
+  background-image: repeating-linear-gradient(0deg, rgba(150,135,110,.035) 0 1px, transparent 1px 3px);
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, .section-title, .song-title, .hero-headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.005em;
+}
+
+h1 { letter-spacing: -.015em; }
+
+.hero-headline {
+  font-size: 2.6rem;
+  line-height: 1.02;
+  margin-top: .35rem;
+  color: var(--color-text-primary);
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--color-brand);
+}
+@media (min-width: 768px) {
+  .hero-headline { font-size: 3.1rem; }
+}
+
+.kicker {
+  font-size: .625rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--paper-clay);
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  color: var(--color-text-primary);
+  margin-bottom: .75rem;
+}
+
+.song-title {
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.song-index {
+  color: var(--paper-clay);
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  font-size: .5625rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--paper-rule);
+  border-radius: 10px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(60, 45, 25, .04);
+}
+
+.glass {
+  background: var(--color-surface);
+  border: 1px solid var(--paper-rule);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.card-hover:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-border);
+}
+
+.glow { box-shadow: none; }
+
+.text-gradient {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-brand);
+  font-style: italic;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:active {
+  background: var(--color-brand);
+  color: #F7F3EA;
+  border-radius: 8px;
+  box-shadow: none;
+  transform: none;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.btn-primary:hover { background: var(--color-brand-light); }
+
+.btn-ghost { border-radius: 6px; color: var(--color-text-secondary); }
+.btn-ghost:hover { background: var(--color-surface-overlay); color: var(--color-text-primary); }
+
+/* ── Inputs ─────────────────────────────────────────────────────────────── */
+.input-field {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-primary);
+}
+.input-field::placeholder { color: var(--color-text-muted); }
+.input-field:focus,
+.input-field:focus-visible {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(30, 75, 63, .10);
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+.sidebar-link {
+  border-radius: 0;
+  padding: .45rem .25rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+}
+.sidebar-link:hover {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+.sidebar-link.active {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-brand);
+}
+
+/* ── Song rows ──────────────────────────────────────────────────────────── */
+.song-row {
+  border-radius: 0;
+  padding: .55rem .25rem;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.song-row:hover { background: rgba(0, 0, 0, .018); }
+
+/* ── Chips (search) ─────────────────────────────────────────────────────── */
+.chip {
+  font-size: .6875rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: .35rem 0 .4rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color .15s ease, border-color .15s ease;
+}
+.chip:hover { color: var(--color-text-primary); }
+.chip.active {
+  color: var(--paper-clay);
+  border-bottom-color: var(--paper-clay);
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ── Player ─────────────────────────────────────────────────────────────── */
+.player-bar {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.player-play {
+  background: var(--color-brand);
+  color: #F7F3EA;
+}
+
+/* Mobile: the bar sits above the text tabs, not on top of them */
+@media (max-width: 767px) {
+  .player-shell { bottom: 54px; }
+  main {
+    padding-bottom: calc(9rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* ── Selection & focus ──────────────────────────────────────────────────── */
+::selection { background: rgba(30, 75, 63, .16); color: var(--color-text-primary); }
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.top-loader {
+  background: linear-gradient(90deg, var(--color-brand), var(--paper-clay));
+  box-shadow: none;
+}
+
+/* ── Playing bars ───────────────────────────────────────────────────────── */
+.playing-bars span { background: var(--color-brand); }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand); }
+
+/* ── Search pill ────────────────────────────────────────────────────────── */
+.input-field.search-input {
+  padding-left: 2.75rem !important;
+  padding-right: 2.75rem !important;
+}
+
+/* index.css's .btn-ghost sets display, which beats Tailwind's .hidden */
+.btn-ghost.hidden { display: none; }
+@media (min-width: 768px) {
+  .btn-ghost.hidden { display: inline-flex; }
+}
+
+/* Quick pick tiles: quiet hairline card */
+.grid button[disabled] { opacity: .6; }

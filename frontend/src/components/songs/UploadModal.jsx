@@ -187,7 +187,7 @@ export default function UploadModal() {
                     <input type="range" min={min} max={max} step={step} value={form[key]}
                       onChange={(e) => set(key, parseFloat(e.target.value))}
                       className="w-full"
-                      style={{ background: `linear-gradient(to right, #6c47ff ${((form[key]-min)/(max-min))*100}%, #2d2d3d ${((form[key]-min)/(max-min))*100}%)` }}
+                      style={{ background: `linear-gradient(to right, #1E4B3F ${((form[key]-min)/(max-min))*100}%, #DED6C6 ${((form[key]-min)/(max-min))*100}%)` }}
                     />
                   </div>
                 ))}

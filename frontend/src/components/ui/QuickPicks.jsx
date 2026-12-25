@@ -63,17 +63,17 @@ export default function QuickPicks() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.04 }}
-          className={`relative overflow-hidden rounded-2xl p-4 bg-gradient-to-br ${tile.gradient} text-left group`}
+          className="relative overflow-hidden px-3 py-3 text-left group border transition-colors"
+          style={{ background: 'var(--color-surface-raised)', borderColor: 'var(--paper-rule)' }}
           disabled={loading === i}
         >
-          <div className="relative z-10">
-            <div className="text-3xl mb-2">{tile.emoji}</div>
-            <p className="text-sm font-bold text-white">{tile.title}</p>
-            <p className="text-[10px] text-white/80 mt-0.5">{tile.subtitle}</p>
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="text-lg opacity-70 shrink-0">{tile.emoji}</div>
+            <div className="min-w-0">
+              <p className="text-text-primary truncate" style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', lineHeight: 1.1 }}>{tile.title}</p>
+              <p className="eyebrow mt-1 truncate">{tile.subtitle}</p>
+            </div>
           </div>
-
-          {/* Shine effect */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
           {loading === i && (
             <div className="absolute inset-0 bg-black/30 flex items-center justify-center">

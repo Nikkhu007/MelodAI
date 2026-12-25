@@ -62,7 +62,7 @@ export default function SongRow({ song, index, queue = [], showIndex = false }) 
         {isActive && isPlaying
           ? <span className="playing-bars flex gap-0.5 items-end h-4"><span /><span /><span /></span>
           : <>
-              <span className="text-text-muted text-sm group-hover:hidden">{showIndex ? index + 1 : null}</span>
+              <span className="text-[13px] group-hover:hidden" style={{ color: 'var(--paper-clay)', fontFamily: 'var(--font-display)' }}>{showIndex ? index + 1 : null}</span>
               <button className="hidden group-hover:flex text-text-primary">
                 {isActive ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
               </button>
@@ -80,7 +80,7 @@ export default function SongRow({ song, index, queue = [], showIndex = false }) 
 
       {/* Info */}
       <div className="flex-1 min-w-0">
-        <p className={`text-sm font-medium truncate ${isActive ? 'text-brand' : 'text-text-primary'}`}>{song.title}</p>
+        <p className={`song-title truncate ${isActive ? 'text-brand' : 'text-text-primary'}`}>{song.title}</p>
         <p className="text-xs text-text-muted truncate">{song.artist}</p>
       </div>
 
@@ -95,7 +95,7 @@ export default function SongRow({ song, index, queue = [], showIndex = false }) 
       <span className="text-xs text-text-muted w-9 text-right shrink-0">{fmtDur(song.duration)}</span>
 
       {/* Actions */}
-      <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" onClick={e => e.stopPropagation()}>
+      <div className="hidden md:flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" onClick={e => e.stopPropagation()}>
         <button onClick={handleLike}
           className={`p-1.5 rounded-lg transition-colors ${liked ? 'text-brand' : 'text-text-muted hover:text-brand'}`} title={liked ? 'Unlike' : 'Like'}>
           <Heart size={14} fill={liked ? 'currentColor' : 'none'} />
